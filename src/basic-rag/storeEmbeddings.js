@@ -1,6 +1,7 @@
 import { QdrantClient } from "@qdrant/js-client-rest";
 import * as dotenv from "dotenv";
 dotenv.config();
+import {randomUUID} from "node:crypto"
 
 const qdrant = new QdrantClient({
     url: process.env.QDRANT_HOST,
@@ -17,7 +18,7 @@ if (!exists) {
 
 export async function storeEmbeddings(filepath, chunks, embeddings) {
     const points = chunks.map((chunk, index) => ({
-        id: index+1,
+        id: randomUUID(),
         vector: embeddings[index],
         payload: { text: chunk, filePath: filepath, paragraphIndex: index+1 },
     }));
