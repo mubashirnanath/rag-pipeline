@@ -3,10 +3,9 @@ import { chunkDocument } from "./chunkDocument.js";
 import { createEmbeddings } from "./createEmbeddings.js";
 import { storeEmbeddings } from "./storeEmbeddings.js";
 
-await indexDocument("./src/docs/sam.txt");
-await indexDocument("./src/docs/musk.txt");
-await indexDocument("./src/docs/dario.txt");
-
+for (const filePath of DOCUMENT_PATHS) {
+  await indexDocument(filePath);
+}
 
 async function indexDocument(filePath) {
   const data = await loadDocument(filePath);
